@@ -20,31 +20,24 @@ jobs:
       # Step 1: 检出当前仓库代码
       - name: Checkout repository
         uses: actions/checkout@v5
-      # Step 2: 同步至 HuggingFace
-      - name: Sync Files to HuggingFace
-        if: github.event_name == 'push'
-        uses: worm-holes/sync-to-hf-action@main
-        with:
-          token: ${{ secrets.HF_TOKEN }}
-          repo_id: ccmusic-database/chest_falsetto
-          space_sdk: gradio
-      # Step 3: 同步至 ModelScope
+
+      # Step 2: 同步至 ModelScope
       - name: Sync Files to ModelScope
         if: github.event_name == 'push'
         uses: worm-holes/sync-to-ms-action@main
         with:
           token: ${{ secrets.MS_TOKEN }}
           repo: ccmusic-database/chest_falsetto
-      # Step 4: 更新 HF SDK
-      - name: Check HuggingFace SDK Update
-        if: github.event_name == 'schedule' || github.event_name == 'workflow_dispatch'
-        uses: worm-holes/upd-hf-space-sdk-action@main
+          exclude: .git*,LICENSE,README.md,requirements.txt
+
+      # Step 3: 更新 ModelScope Studio SDK
+      - name: Check ModelScope Studio SDK Update
+        uses: worm-holes/upd-ms-studio-sdk-action@main
         with:
-          token: ${{ secrets.HF_TOKEN }}
+          token: ${{ secrets.MS_TOKEN }}
           repo: ccmusic-database/chest_falsetto
-      # Step 5: 保持仓库活跃
+
+      # Step 4: 保持仓库活跃
       - name: Keep repository active
         if: github.event_name == 'schedule' || github.event_name == 'workflow_dispatch'
         uses: worm-holes/keep-gh-ci-active-action@main
-        with:
-          days: '58'
