@@ -35,7 +35,7 @@ jobs:
         uses: worm-holes/upd-ms-studio-sdk-action@main
         with:
           token: ${{ secrets.MS_TOKEN }}
-          repo: ccmusic-database/chest_falsetto
+          studio_id: ccmusic-database/chest_falsetto
 
       # Step 4: 保持仓库活跃
       - name: Keep repository active
